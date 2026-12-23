@@ -45,7 +45,8 @@ Command & Control (C2) infrastructure setup using Docker with Cloudflare Tunnel 
 
 1. **Build custom Ubuntu image:**
 ```bash
-# Build your custom tools image first
+# This repository does not ship a Dockerfile: run this from the directory
+# that contains your own tools image
 docker build -t ubuntutools_flat:v1 .
 ```
 
@@ -57,7 +58,7 @@ cp .env.example .env
 
 3. **Start services:**
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ## Configuration
@@ -86,13 +87,13 @@ docker exec -it ubuntu-reverse bash
 ### Monitor Logs
 
 ```bash
-docker-compose logs -f
+docker compose logs -f
 ```
 
 ### Stop Services
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ## Security Best Practices
@@ -120,11 +121,7 @@ This toolkit is designed for:
 - Comply with laws and ethics
 
 ## Network Architecture
- **Authorized penetration testing** with written permission
--  **Red team exercises** in controlled environments
--  **CTF (Capture The Flag)** competitions
--  **Security research** and education
--  *
+
 ```
 Internet
     v
@@ -149,7 +146,7 @@ ubuntu-reverse container
 - Ensure docker has internet access
 
 **Container exits immediately:**
-- Check logs: `docker-compose logs ubuntu`
+- Check logs: `docker compose logs ubuntu`
 - Verify command keeps container running
 
 ## Disclaimer
